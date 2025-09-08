@@ -62,7 +62,9 @@ def resolver_sistema():
         print("\nSeleccione el método de resolución:")
         print("1. Sustitución")
         print("2. Eliminación")
-        metodo = input("Ingrese opción (1/2): ")
+        print("3. Escalonada")
+        print("4. Escalonada Reducida")
+        metodo = input("Ingrese opción (1/2/3/4): ")
         if metodo == "1":
             resultado = metodos.sustitucion_3x3(*coef[0], *coef[1], *coef[2])
             if resultado:
@@ -84,7 +86,17 @@ def resolver_sistema():
                 print(f"Solución decimal: x = {x}, y = {y}, z = {z}")
                 print(f"Solución fracción: x = {x_frac}, y = {y_frac}, z = {z_frac}")
             else:
+
                 print("No hay solución única.")
+        elif metodo == "3":
+            print("\nResolviendo por Escalonada...")
+            resultado = metodos.escalonada(coef)
+            entrada.imprimir_matriz(resultado)
+
+        elif metodo == "4":
+            print("\nResolviendo por Escalonada Reducida...")
+            resultado = metodos.escalonada_reducida(coef)
+            entrada.imprimir_matriz(resultado)
         else:
             print("Opción de método inválida.")
     else:

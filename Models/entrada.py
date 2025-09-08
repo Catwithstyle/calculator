@@ -58,4 +58,3 @@ def imprimir_matriz(M):
         cuerpo = "  ".join(str(x).rjust(widths[j]) for j, x in enumerate(fila[:-1]))
         print(f"[ {cuerpo} | {str(fila[-1]).rjust(widths[-1])} ]")
 
-# --- Demo mínima (elimina este main si integras en tu programa) ---
